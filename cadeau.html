@@ -1,0 +1,330 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noël - Validation des missions</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ color:#fff;
+ background:linear-gradient(#092b20,#145337,#071d16);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+.snow{
+ position:fixed;
+ top:-20px;
+ color:white;
+ font-size:18px;
+ animation:fall linear infinite;
+ pointer-events:none;
+ z-index:5;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+.container{
+ width:92%;
+ max-width:520px;
+ margin:25px auto;
+ padding:18px;
+}
+.cabin{
+ background:#704322;
+ border:8px solid #3d2515;
+ border-radius:15px;
+ padding:18px;
+ box-shadow:0 8px 25px #0008;
+}
+.roof{
+ text-align:center;
+ font-size:42px;
+ margin-bottom:8px;
+}
+.header{
+ text-align:center;
+ background:#123d2a;
+ border:2px solid #dca844;
+ border-radius:12px;
+ padding:15px 8px;
+}
+.header h1{
+ color:#ffdc83;
+ font-size:25px;
+ margin:5px 0;
+}
+.header p{font-size:14px;line-height:1.5}
+.intro{
+ text-align:center;
+ line-height:1.6;
+ padding:12px 5px;
+}
+.reward{
+ text-align:center;
+ background:linear-gradient(135deg,#ffd66c,#d88a19);
+ color:#4b2607;
+ padding:15px;
+ border-radius:12px;
+ font-weight:bold;
+ margin:12px 0;
+ border:2px solid #fff0b8;
+}
+.reward strong{
+ display:block;
+ font-size:27px;
+ margin-top:5px;
+}
+.mission{
+ background:#f9f0df;
+ color:#302015;
+ border-radius:12px;
+ padding:15px;
+ margin:15px 0;
+ border:3px solid #b77b39;
+}
+.mission h3{
+ margin:0 0 8px;
+ color:#77421b;
+}
+.mission p{
+ font-size:13px;
+ line-height:1.5;
+}
+.mission button{
+ width:100%;
+ padding:13px;
+ border:0;
+ border-radius:8px;
+ background:#17613c;
+ color:white;
+ font-weight:bold;
+ font-size:14px;
+ cursor:pointer;
+}
+.mission button.done{
+ background:#6b8e23;
+}
+.status{
+ text-align:center;
+ font-size:13px;
+ font-weight:bold;
+ margin-top:9px;
+ color:#23633d;
+}
+.progress{
+ background:#ddd;
+ height:12px;
+ border-radius:20px;
+ overflow:hidden;
+ margin:12px 0;
+}
+.progress-bar{
+ background:#d9a12c;
+ height:100%;
+ width:0%;
+ transition:.3s;
+}
+.submit{
+ display:block;
+ width:100%;
+ padding:16px;
+ margin-top:18px;
+ border:0;
+ border-radius:10px;
+ background:linear-gradient(135deg,#ffdb77,#d58b19);
+ color:#452509;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.submit:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+.notice{
+ background:#fff3cd;
+ color:#674b0b;
+ padding:12px;
+ border-radius:9px;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:15px;
+}
+#result{
+ display:none;
+ background:#e5f5e9;
+ color:#15572d;
+ padding:15px;
+ border-radius:10px;
+ text-align:center;
+ margin-top:15px;
+ line-height:1.6;
+}
+.footer{
+ text-align:center;
+ font-size:12px;
+ line-height:1.8;
+ padding:20px 5px;
+ color:#e5d7bd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+ <div class="cabin">
+
+  <div class="roof">🎅 🎄 🎁</div>
+
+  <div class="header">
+   <h1>DERNIÈRE ÉTAPE !</h1>
+   <p>Bienvenue dans l'espace de validation des missions de Noël.</p>
+  </div>
+
+  <div class="intro">
+   <h2>✨ Tes missions de Noël ✨</h2>
+   Accomplis les trois missions indiquées et déclare chacune terminée.
+  </div>
+
+  <div class="reward">
+   🎁 RÉCOMPENSE ANNONCÉE
+   <strong>80 000 XOF</strong>
+   <small>Sous réserve des conditions et de la validation finale.</small>
+  </div>
+
+  <p style="text-align:center;font-weight:bold">
+   Progression de tes missions
+  </p>
+
+  <div class="progress">
+   <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <p id="progressText" style="text-align:center;font-size:13px">
+   0 mission sur 3 déclarée terminée
+  </p>
+
+  <!-- MISSION 1 -->
+  <div class="mission">
+   <h3>🎄 MISSION 1</h3>
+   <p id="taskText1">Remplace ce texte par la description de ta première mission.</p>
+   <button id="btn1" onclick="completeMission(1)">
+    J'AI TERMINÉ LA MISSION 1
+   </button>
+   <div class="status" id="status1">En attente</div>
+  </div>
+
+  <!-- MISSION 2 -->
+  <div class="mission">
+   <h3>🎁 MISSION 2</h3>
+   <p id="taskText2">Remplace ce texte par la description de ta deuxième mission.</p>
+   <button id="btn2" onclick="completeMission(2)">
+    J'AI TERMINÉ LA MISSION 2
+   </button>
+   <div class="status" id="status2">En attente</div>
+  </div>
+
+  <!-- MISSION 3 -->
+  <div class="mission">
+   <h3>⭐ MISSION 3</h3>
+   <p id="taskText3">Remplace ce texte par la description de ta troisième mission.</p>
+   <button id="btn3" onclick="completeMission(3)">
+    J'AI TERMINÉ LA MISSION 3
+   </button>
+   <div class="status" id="status3">En attente</div>
+  </div>
+
+  <button class="submit" id="submitBtn" onclick="submitMissions()" disabled>
+   🎅 ENVOYER MA DEMANDE DE VALIDATION
+  </button>
+
+  <div id="result"></div>
+
+  <div class="notice">
+   ⚠️ Important : cliquer sur un bouton constitue une déclaration du participant.
+   Cela ne prouve pas que la mission a été réalisée. La validation finale doit être
+   effectuée par l'organisateur selon les conditions officielles.
+   La déclaration ne signifie pas que le participant est déjà gagnant.
+  </div>
+
+ </div>
+
+ <div class="footer">
+  🎄 Président des réseaux sociaux 🎄<br>
+  Tous droits réservés 2026-2027<br>
+  Partenaire annoncé : monetaG
+ </div>
+</div>
+
+<script>
+let missions = [false,false,false];
+
+function completeMission(number){
+ const index = number - 1;
+
+ if(missions[index]) return;
+
+ missions[index] = true;
+
+ const button = document.getElementById("btn"+number);
+ const status = document.getElementById("status"+number);
+
+ button.textContent = "✓ MISSION DÉCLARÉE TERMINÉE";
+ button.classList.add("done");
+ status.textContent = "Déclarée terminée – en attente de vérification";
+
+ updateProgress();
+}
+
+function updateProgress(){
+ const total = missions.filter(Boolean).length;
+ const percentage = (total/3)*100;
+
+ document.getElementById("progressBar").style.width = percentage+"%";
+ document.getElementById("progressText").textContent =
+ total+" mission(s) sur 3 déclarée(s) terminée(s)";
+
+ document.getElementById("submitBtn").disabled = total !== 3;
+}
+
+function submitMissions(){
+ const total = missions.filter(Boolean).length;
+
+ if(total !== 3){
+  alert("Tu dois déclarer les trois missions terminées.");
+  return;
+ }
+
+ document.getElementById("result").style.display = "block";
+ document.getElementById("result").innerHTML =
+ "<h3>🎄 DEMANDE ENREGISTRÉE SUR CETTE PAGE !</h3>"+
+ "<p>Tu as déclaré les trois missions terminées.</p>"+
+ "<p>Ta déclaration doit maintenant être vérifiée par l'organisateur.</p>"+
+ "<strong>Ce message ne constitue pas une confirmation de gain.</strong>";
+ 
+ document.getElementById("submitBtn").disabled = true;
+ document.getElementById("submitBtn").textContent =
+ "DEMANDE DÉCLARÉE";
+}
+ 
+// Animation de neige
+for(let i=0;i<35;i++){
+ const snow=document.createElement("div");
+ snow.className="snow";
+ snow.textContent="❄";
+ snow.style.left=Math.random()*100+"%";
+ snow.style.animationDuration=(5+Math.random()*8)+"s";
+ snow.style.animationDelay=Math.random()*8+"s";
+ snow.style.opacity=Math.random();
+ document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
