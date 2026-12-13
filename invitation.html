@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#12382b">
+<title>Mission de Noël - Invitation</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:white;
+ background:
+ radial-gradient(ellipse at top,#557e91,transparent 45%),
+ linear-gradient(150deg,#102c25,#1c573d,#09251d);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+.snow{
+ position:fixed;inset:0;
+ pointer-events:none;z-index:10;
+}
+.flake{
+ position:absolute;top:-20px;
+ color:white;
+ animation:fall linear infinite;
+ text-shadow:0 0 8px white;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+header{
+ text-align:center;padding:25px 12px 10px;
+}
+.brand{
+ display:inline-block;padding:8px 16px;
+ border:1px solid #e7c27a;
+ border-radius:30px;color:#ffe5a9;
+ font-size:11px;letter-spacing:2px;
+}
+h1{
+ color:#ffe3a0;font-size:32px;
+ text-shadow:2px 3px #75401d;
+ margin:20px 0 10px;
+}
+header p{
+ font-size:13px;line-height:1.7;
+ color:#e9f2e9;
+}
+.container{
+ width:94%;max-width:620px;
+ margin:15px auto 35px;
+}
+.wood{
+ background:repeating-linear-gradient(
+  0deg,#65391f 0,#65391f 23px,
+  #87502d 24px,#87502d 28px,
+  #6b3d20 29px,#6b3d20 32px
+ );
+ border:7px solid #482819;
+ border-radius:17px;
+ padding:13px;
+ box-shadow:0 12px 30px #0008;
+}
+.inner{
+ background:#f8eedc;color:#50351e;
+ border-radius:10px;padding:19px 15px;
+}
+h2{
+ color:#a45920;text-align:center;
+ font-size:22px;margin:10px 0;
+}
+.description{
+ text-align:center;font-size:13px;
+ line-height:1.7;
+}
+.gift{
+ text-align:center;
+ background:linear-gradient(140deg,#ffdc86,#e99a2c,#c86b1b);
+ color:#512d10;padding:17px 10px;
+ border-radius:13px;border:2px solid #ffedb6;
+ margin:18px 0;
+}
+.gift strong{font-size:29px;display:block}
+.gift span{font-size:11px}
+label{
+ display:block;color:#70421f;
+ font-weight:bold;font-size:13px;
+ margin:14px 0 6px;
+}
+input,select{
+ width:100%;padding:13px;
+ border:1px solid #cdb493;
+ border-radius:8px;background:white;
+ font-size:14px;color:#3b2c20;
+}
+.consent{
+ display:flex;align-items:flex-start;
+ gap:9px;margin-top:15px;
+ font-size:11px;line-height:1.5;
+}
+.consent input{width:18px;flex-shrink:0}
+.action{
+ display:block;width:100%;
+ padding:16px 10px;
+ border:0;border-radius:35px;
+ font-size:14px;font-weight:bold;
+ text-align:center;text-decoration:none;
+ cursor:pointer;margin-top:17px;
+}
+.gold{
+ background:linear-gradient(#ffe5a4,#e99a2d);
+ color:#502b0a;box-shadow:0 5px #94521b;
+}
+.green{
+ background:#20ad59;color:white;
+ box-shadow:0 5px #126b35;
+}
+.orange{
+ background:#a9541d;color:white;
+ box-shadow:0 5px #66300e;
+}
+.action:active{transform:translateY(3px)}
+.invite-box{
+ background:#fff5df;padding:14px;
+ border-radius:10px;margin-top:19px;
+ color:#593b21;
+}
+.invite-box h3{
+ text-align:center;color:#a1531b;
+ margin:0 0 10px;
+}
+.message{
+ padding:13px;background:white;
+ border:1px dashed #b98a54;
+ border-radius:8px;font-size:12px;
+ line-height:1.7;white-space:pre-line;
+ overflow-wrap:anywhere;
+}
+.counter{
+ text-align:center;margin:15px 0;
+ padding:13px;border-radius:10px;
+ background:#16442f;color:white;
+}
+.counter strong{
+ display:block;font-size:31px;
+ color:#ffdb91;
+}
+.note{
+ background:#fff5df;color:#67421e;
+ border-left:4px solid #df952c;
+ padding:12px;border-radius:7px;
+ font-size:11px;line-height:1.7;
+ margin-top:16px;
+}
+footer{
+ background:#081d17;text-align:center;
+ padding:22px 10px;font-size:11px;
+ line-height:1.9;color:#dce9dd;
+}
+footer strong{color:#ffe0a0}
+</style>
+</head>
+
+<body>
+<div class="snow" id="snow"></div>
+
+<header>
+ <div class="brand">🎄 ÉDITION SPÉCIALE NOËL 🎄</div>
+ <h1>🎅 MISSION INVITATION</h1>
+ <p>
+  La magie de Noël se partage !<br>
+  Invitez vos amis à découvrir cette initiative
+  et poursuivez votre parcours.
+ </p>
+</header>
+
+<main class="container">
+<section class="wood">
+<div class="inner">
+
+ <div style="text-align:center;font-size:35px">
+  🎄 🎁 🏠 🎁 🎄
+ </div>
+
+ <h2>Bienvenue dans la maison de Noël</h2>
+
+ <p class="description">
+  Avant de découvrir les trois missions,
+  prenez connaissance des conditions de participation
+  et partagez votre invitation avec vos proches.
+ </p>
+
+ <div class="gift">
+  <span>🎁 RÉCOMPENSE ANNONCÉE</span>
+  <strong>80 000 XOF</strong>
+  <span>Soumise à la validation des conditions et au financement confirmé.</span>
+ </div>
+
+ <h2>1. Votre identification</h2>
+
+ <form id="registrationForm">
+  <label for="nom">Nom de famille</label>
+  <input id="nom" maxlength="60"
+   placeholder="Votre nom" required>
+
+  <label for="prenom">Prénom(s)</label>
+  <input id="prenom" maxlength="80"
+   placeholder="Vos prénoms" required>
+
+  <label for="pays">Pays</label>
+  <select id="pays" required>
+   <option value="">Sélectionnez votre pays</option>
+   <option>Bénin</option>
+   <option>Togo</option>
+   <option>Côte d'Ivoire</option>
+   <option>Burkina Faso</option>
+   <option>Cameroun</option>
+   <option>Sénégal</option>
+   <option>Mali</option>
+   <option>Niger</option>
+   <option>Gabon</option>
+   <option>Congo</option>
+   <option>Nigeria</option>
+   <option>Autre</option>
+  </select>
+
+  <label for="telephone">Numéro de téléphone</label>
+  <input id="telephone" type="tel"
+   maxlength="20" placeholder="+229 XX XX XX XX"
+   required>
+
+  <div class="consent">
+   <input type="checkbox" id="consent" required>
+   <label for="consent" style="margin:0">
+    J'accepte les conditions de participation
+    et la politique de confidentialité.
+   </label>
+  </div>
+
+  <button class="action gold" type="submit">
+   CONTINUER VERS LES INVITATIONS 🎁
+  </button>
+ </form>
+
+ <div id="invitationSection" style="display:none">
+
+  <h2>2. Partagez la magie de Noël</h2>
+
+  <p class="description">
+   Votre objectif est de partager cette invitation
+   avec 20 personnes qui souhaitent découvrir
+   la campagne.
+  </p>
+
+  <div class="counter">
+   <span>OBJECTIF D'INVITATION</span>
+   <strong>20 PERSONNES</strong>
+   <span>Partagez votre message volontairement.</span>
+  </div>
+
+  <div class="invite-box">
+   <h3>🎄 Votre message WhatsApp</h3>
+   <div class="message" id="inviteMessage"></div>
+
+   <a href="#" id="whatsappButton"
+    class="action green"
+    target="_blank" rel="noopener">
+    <span>📱</span> INVITER SUR WHATSAPP
+   </a>
+  </div>
+
+  <button class="action orange"
+   type="button" onclick="confirmInvitation()">
+   J'AI TERMINÉ MES INVITATIONS
+  </button>
+
+  <div id="confirmation" style="display:none">
+   <div class="note">
+    <strong>Votre déclaration est prise en compte dans cette interface.</strong>
+    Elle ne constitue pas une preuve d'envoi ou de réception
+    de 20 invitations. Les conditions devront être
+    vérifiées avant le déblocage des missions.
+   </div>
+  </div>
+
+ </div>
+
+ <div class="note">
+  🔐 <strong>Confidentialité :</strong>
+  ne communiquez jamais votre code PIN Mobile Money,
+  votre mot de passe ou votre code OTP.
+  Les données d'inscription doivent être protégées
+  et ne seront pas affichées publiquement.
+ </div>
+
+</div>
+</section>
+</main>
+
+<footer>
+ 🎄 PRÉSIDENT DES RÉSEAUX SOCIAUX 🎄<br>
+ Tous droits réservés © 2026-2027<br>
+ Partenaire envisagé : <strong>monetaG</strong>
+</footer>
+
+<script>
+/* NEIGE */
+(function(){
+ const snow=document.getElementById("snow");
+ for(let i=0;i<38;i++){
+  const f=document.createElement("span");
+  f.className="flake";
+  f.textContent=i%3===0?"❄":"•";
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(8+Math.random()*12)+"px";
+  f.style.animationDuration=(7+Math.random()*12)+"s";
+  f.style.animationDelay=(-Math.random()*15)+"s";
+  snow.appendChild(f);
+ }
+})();
+
+/*
+  LIEN DE LA PREMIERE PAGE :
+  Remplacer cette adresse par ton domaine réel.
+*/
+const lienPapaNoel =
+"https://TON-DOMAINE.com/";
+
+/* INSCRIPTION LOCALE À LA SESSION */
+let participant = null;
+
+document.getElementById("registrationForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ participant={
+  nom:document.getElementById("nom").value.trim(),
+  prenom:document.getElementById("prenom").value.trim(),
+  pays:document.getElementById("pays").value,
+  telephone:document.getElementById("telephone").value.trim()
+ };
+
+ if(!participant.nom || !participant.prenom ||
+    !participant.pays || !participant.telephone){
+  alert("Veuillez compléter les informations.");
+  return;
+ }
+
+ const message =
+"🎅 JOYEUX NOËL ! 🎄\n\n"+
+"Une campagne spéciale de Noël annonce une "+
+"récompense de 80 000 XOF aux participants "+
+"qui remplissent toutes les conditions et "+
+"accomplissent les trois missions.\n\n"+
+"Découvre les conditions et participe ici :\n"+
+lienPapaNoel+"\n\n"+
+"Bonne chance et joyeux Noël ! 🎁";
+
+ document.getElementById("inviteMessage").textContent=message;
+
+ document.getElementById("whatsappButton").href=
+ "https://wa.me/?text="+encodeURIComponent(message);
+
+ document.getElementById("invitationSection").style.display="block";
+
+ this.style.display="none";
+
+ document.getElementById("invitationSection")
+ .scrollIntoView({behavior:"smooth"});
+});
+
+/* CONFIRMATION DECLARATIVE */
+function confirmInvitation(){
+ if(!participant){
+  alert("Veuillez d'abord compléter votre inscription.");
+  return;
+ }
+
+ document.getElementById("confirmation").style.display="block";
+
+ document.getElementById("confirmation")
+ .scrollIntoView({behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
