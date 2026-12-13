@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123b2d">
+<title>Joyeux Noël 2026 - Cadeau spécial</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#fff;
+ background:
+ radial-gradient(ellipse at top,#315f80 0%,transparent 48%),
+ linear-gradient(160deg,#102d29,#164b38 48%,#09241e);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+.snow{
+ position:fixed;inset:0;pointer-events:none;
+ z-index:10;overflow:hidden;
+}
+.flake{
+ position:absolute;top:-20px;
+ color:white;opacity:.85;
+ text-shadow:0 0 8px white;
+ animation:fall linear infinite;
+}
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg)}
+}
+.paper{
+ position:fixed;top:-35px;z-index:9;
+ pointer-events:none;
+ font-size:19px;
+ animation:paperfall 9s linear infinite;
+}
+@keyframes paperfall{
+ to{transform:translateY(110vh) rotate(700deg)}
+}
+header{
+ text-align:center;
+ padding:24px 12px 12px;
+}
+.brand{
+ display:inline-block;
+ padding:7px 17px;
+ border:1px solid #e8c47d;
+ border-radius:30px;
+ color:#ffdfa0;
+ font-size:12px;
+ letter-spacing:2px;
+ background:#142e27;
+}
+h1{
+ font-size:clamp(30px,8vw,54px);
+ line-height:1.12;
+ margin:18px 0 8px;
+ color:#ffe6a9;
+ text-shadow:2px 3px 0 #75431e,0 0 20px #f5a623;
+}
+.subtitle{
+ color:#e5f6ec;
+ font-size:15px;
+ line-height:1.6;
+ max-width:570px;
+ margin:0 auto;
+}
+.container{
+ width:min(94%,650px);
+ margin:15px auto 35px;
+}
+.cabin{
+ position:relative;
+ padding:12px;
+ border:7px solid #75421f;
+ border-radius:18px;
+ background:
+ repeating-linear-gradient(
+  0deg,#74401f 0px,#74401f 23px,
+  #94572e 24px,#94572e 28px,
+  #63371f 29px,#63371f 31px
+ );
+ box-shadow:0 12px 35px #0008,inset 0 0 20px #32170e;
+}
+.cabin:before{
+ content:"";
+ position:absolute;
+ top:-15px;left:5%;width:90%;height:25px;
+ background:linear-gradient(#fff,#d8e8ed);
+ border-radius:50%;
+}
+.hero{
+ width:100%;
+ display:block;
+ height:auto;
+ min-height:190px;
+ object-fit:cover;
+ border:4px solid #e7c27c;
+ border-radius:11px;
+}
+.hero-note{
+ text-align:center;
+ color:#ffe5a4;
+ font-size:12px;
+ margin:9px 0 2px;
+}
+.intro{
+ text-align:center;
+ padding:22px 12px;
+}
+.intro h2{
+ color:#ffdc94;
+ font-size:25px;
+ margin:0 0 10px;
+}
+.intro p{
+ color:#fff4df;
+ font-size:14px;
+ line-height:1.7;
+ margin:0;
+}
+.gift{
+ margin:12px auto;
+ padding:22px 12px;
+ border-radius:16px;
+ text-align:center;
+ border:3px solid #ffd477;
+ background:
+ linear-gradient(145deg,#ffcf66,#f39a2c,#d96b19);
+ box-shadow:0 0 25px #f9a52a77,inset 0 0 15px #fff6;
+ color:#54290b;
+}
+.gift .small{
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:2px;
+}
+.gift .amount{
+ font-size:clamp(37px,10vw,57px);
+ font-weight:bold;
+ margin:8px 0;
+ text-shadow:1px 2px 0 #fff2;
+}
+.gift .description{
+ font-size:13px;
+ line-height:1.5;
+}
+.ribbon{
+ background:#a91f29;
+ color:white;
+ display:inline-block;
+ padding:7px 18px;
+ border-radius:5px;
+ font-size:12px;
+ margin-top:9px;
+ box-shadow:0 3px 5px #54200a66;
+}
+.info{
+ margin-top:20px;
+ padding:19px;
+ border-radius:14px;
+ background:#f7edda;
+ color:#49301d;
+ box-shadow:0 5px 16px #0004;
+}
+.info h3{
+ text-align:center;
+ color:#a34e17;
+ margin:0 0 15px;
+ font-size:19px;
+}
+.steps{
+ display:flex;
+ gap:12px;
+ align-items:flex-start;
+ padding:12px 0;
+ border-bottom:1px dashed #c8ad8d;
+}
+.steps:last-child{border:0}
+.number{
+ min-width:30px;height:30px;
+ border-radius:50%;
+ display:grid;place-items:center;
+ background:#c76b1c;color:white;
+ font-weight:bold;
+}
+.steps strong{display:block;color:#61351c;margin-bottom:4px}
+.steps p{margin:0;font-size:13px;line-height:1.5}
+.cta-wrap{
+ text-align:center;
+ padding:25px 8px 17px;
+}
+.cta{
+ display:block;
+ width:100%;
+ padding:17px 12px;
+ border-radius:50px;
+ text-align:center;
+ text-decoration:none;
+ font-size:16px;
+ font-weight:bold;
+ color:#45250d;
+ background:linear-gradient(180deg,#ffe7a5,#efa52e);
+ border:2px solid #fff0b5;
+ box-shadow:0 6px 0 #914c17,0 10px 20px #0005;
+ transition:.2s;
+}
+.cta:active{transform:translateY(4px);box-shadow:0 2px 0 #914c17}
+.cta-sub{
+ font-size:11px;color:#dcece3;
+ line-height:1.6;margin-top:16px;
+}
+.notice{
+ background:#fff6df;
+ color:#60401f;
+ padding:13px;
+ border-left:4px solid #e49a29;
+ border-radius:8px;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:14px;
+}
+.organization{
+ margin-top:19px;
+ text-align:center;
+ padding:15px;
+ border:1px solid #d5b575;
+ border-radius:12px;
+ background:#0d3027cc;
+}
+.organization strong{
+ display:block;color:#ffdfa0;
+ margin-bottom:6px;
+}
+.organization p{
+ font-size:12px;color:#e4eee8;
+ line-height:1.6;margin:0;
+}
+footer{
+ text-align:center;
+ padding:23px 10px;
+ color:#d4e6d8;
+ font-size:11px;
+ line-height:1.9;
+ border-top:1px solid #ffffff22;
+ background:#071d18;
+}
+footer strong{color:#ffd98b}
+.trees{
+ text-align:center;
+ font-size:28px;
+ letter-spacing:4px;
+ margin:15px 0;
+}
+@media(max-width:380px){
+ .cabin{padding:8px;border-width:5px}
+ .intro h2{font-size:21px}
+ .cta{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  animation:none!important;
+  scroll-behavior:auto!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+<div id="papers"></div>
+
+<header>
+ <div class="brand">✦ ÉDITION SPÉCIALE ✦ NOËL 2026</div>
+ <h1>🎄 JOYEUX NOËL ! 🎄</h1>
+ <p class="subtitle">
+  La magie de Noël arrive avec une belle surprise.
+  Découvrez notre programme spécial et les conditions
+  pour tenter de recevoir votre cadeau.
+ </p>
+</header>
+
+<main class="container">
+
+ <section class="cabin">
+
+  <!--
+  IMPORTER votre illustration IA dans Wapka.
+  Nom conseillé : santa-noel.png
+  Remplacer le chemin ci-dessous si nécessaire.
+  -->
+
+  <img class="hero"
+   src="/santa-noel.png"
+   alt="Père Noël avec des enfants devant une maison en bois enneigée"
+   onerror="this.style.display='none';document.getElementById('imageFallback').style.display='block';">
+
+  <div id="imageFallback" style="display:none;text-align:center;padding:40px 5px;font-size:55px">
+   🎅 🎁 🧒🏽 👧🏽 🏠
+   <p style="font-size:13px;color:#ffe5a4">La maison magique de Noël</p>
+  </div>
+
+  <div class="hero-note">
+   ❄️ Bienvenue dans la maison magique du Père Noël ❄️
+  </div>
+
+  <div class="intro">
+   <h2>Un Noël rempli de surprises !</h2>
+   <p>
+    À l'occasion des fêtes de fin d'année, découvrez
+    une initiative spéciale organisée par
+    <strong>Président des réseaux sociaux</strong>.
+    Un cadeau exceptionnel est annoncé pour le
+    participant qui remplira toutes les conditions.
+   </p>
+  </div>
+
+  <div class="gift">
+   <div class="small">🎁 RÉCOMPENSE ANNONCÉE 🎁</div>
+   <div class="amount">80 000 XOF</div>
+   <div class="description">
+    Une récompense destinée au participant
+    qui valide les trois missions prévues
+    et satisfait aux conditions officielles.
+   </div>
+   <div class="ribbon">ÉDITION SPÉCIALE NOËL</div>
+  </div>
+
+  <div class="trees">🎄 🎄 🎄</div>
+
+  <section class="info">
+   <h3>📜 Comment participer ?</h3>
+
+   <div class="steps">
+    <div class="number">1</div>
+    <div>
+     <strong>Votre inscription</strong>
+     <p>Renseignez votre nom, vos prénoms,
+     votre pays et votre numéro de téléphone
+     sur la page d'inscription.</p>
+    </div>
+   </div>
+
+   <div class="steps">
+    <div class="number">2</div>
+    <div>
+     <strong>Votre invitation</strong>
+     <p>Découvrez les modalités pour inviter
+     20 personnes et faire valider votre participation.</p>
+    </div>
+   </div>
+
+   <div class="steps">
+    <div class="number">3</div>
+    <div>
+     <strong>Les trois missions</strong>
+     <p>Accédez aux trois tâches et accomplissez
+     chacune d'elles conformément aux consignes.</p>
+    </div>
+   </div>
+
+   <div class="steps">
+    <div class="number">4</div>
+    <div>
+     <strong>Vérification et récompense</strong>
+     <p>Après validation, les conditions d'attribution
+     et les modalités de versement seront vérifiées.</p>
+    </div>
+   </div>
+  </section>
+
+  <div class="cta-wrap">
+   <a class="cta" href="/inscription">
+    🎁 RÉCUPÉRER VOTRE CADEAU
+   </a>
+   <p class="cta-sub">
+    Commencez votre parcours de participation.
+    L'inscription ne garantit pas à elle seule
+    le versement de la récompense.
+   </p>
+  </div>
+
+  <div class="notice">
+   <strong>Information importante :</strong>
+   le montant annoncé est de 80 000 XOF.
+   Le financement par le sponsor partenaire doit
+   être confirmé avant toute promesse de versement.
+   Les règles définitives, les critères de validation
+   et les délais seront communiqués aux participants.
+   Aucun paiement ni code secret ne sera demandé
+   pour participer.
+  </div>
+
+  <div class="organization">
+   <strong>ORGANISATION</strong>
+   <p>
+    Président des réseaux sociaux<br>
+    Partenaire envisagé : monetaG<br>
+    Statut du financement : à confirmer
+   </p>
+  </div>
+
+ </section>
+
+ <div class="trees">❄️ 🎁 ❄️ 🎄 ❄️</div>
+
+</main>
+
+<footer>
+ <strong>🎄 CAMPAGNE SPÉCIALE JOYEUX NOËL 🎄</strong><br>
+ Tous droits réservés © 2026-2027<br>
+ Partenaire envisagé : <strong>monetaG</strong><br>
+ <span>Un Noël de partage, de joie et de solidarité.</span>
+</footer>
+
+<script>
+(function(){
+ const snow=document.getElementById("snow");
+ const papers=document.getElementById("papers");
+
+ for(let i=0;i<45;i++){
+  const f=document.createElement("span");
+  f.className="flake";
+  f.textContent=i%4===0?"❄":"•";
+  f.style.left=Math.random()*100+"%";
+  f.style.fontSize=(7+Math.random()*13)+"px";
+  f.style.animationDuration=(6+Math.random()*12)+"s";
+  f.style.animationDelay=(-Math.random()*15)+"s";
+  snow.appendChild(f);
+ }
+
+ const decorations=["🎄","🎁","❄️","⭐","🎀"];
+ for(let i=0;i<12;i++){
+  const p=document.createElement("span");
+  p.className="paper";
+  p.textContent=decorations[i%decorations.length];
+  p.style.left=Math.random()*100+"%";
+  p.style.animationDuration=(7+Math.random()*10)+"s";
+  p.style.animationDelay=(-Math.random()*12)+"s";
+  papers.appendChild(p);
+ }
+})();
+</script>
+
+</body>
+</html>
